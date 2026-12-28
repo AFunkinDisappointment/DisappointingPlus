@@ -1,0 +1,15 @@
+var chars;
+function init(results) {
+    chars = new DisSprite(1329, 429).loadSpriteAtlas(hscriptPath + 'fuckers');
+    chars.anim.addByTimelineIndices('start', chars.anim.timeline, makeRangeArray(260), 24, false);
+    chars.anim.addByTimelineIndices('loop', chars.anim.timeline, makeRangeArray(260, 29), 24, true);
+    addSprite(chars);
+}
+
+function start(results) {
+    chars.animation.play('start');
+    chars.animation.finished = {
+	chars.anim.play('loop');
+	chars.animation.finished = null;
+    };
+}

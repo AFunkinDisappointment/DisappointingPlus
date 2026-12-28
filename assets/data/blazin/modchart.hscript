@@ -5,22 +5,19 @@ function start(song) {
 function noteLoaded(note) {
     if (note.altNote != '0') {
 	note.noteHit = note.altNote;
+	note.noteMiss = note.altNote + 'Miss';
 	note.altNote = '0';
     }
 }
 
 function bfTop() {
-    /*remove(bf);
-    remove(dad);
-    addSprite(dad);
-    add(bf);*/
+    removeSprite(dad);
+    addSprite(dad, BEHIND_BF);
 }
 
 function dadTop() {
-    /*remove(dad);
-    remove(bf);
-    add(bf);
-    addSprite(dad);*/
+    removeSprite(boyfriend);
+    addSprite(boyfriend, BEHIND_DAD);
 }
 
 function idle() {
@@ -34,11 +31,17 @@ function punchlow() {
     boyfriend.playAnim('punchLow' + doAlternate(), true);
     dad.playAnim('hitLow', true);
 }
+function punchlowMiss() {
+    hitlow();
+}
 
 function punchlowblocked() {
     bfTop();
     boyfriend.playAnim('punchLow' + doAlternate(), true);
     dad.playAnim('block', true);
+}
+function punchlowblockedMiss() {
+    hitlow();
 }
 
 function punchlowdodged() {
@@ -46,11 +49,17 @@ function punchlowdodged() {
     boyfriend.playAnim('punchLow' + doAlternate(), true);
     dad.playAnim('dodge', true);
 }
+function punchlowdodgedMiss() {
+    hitlow();
+}
 
 function punchlowspin() {
     bfTop();
     boyfriend.playAnim('punchLow' + doAlternate(), true);
     dad.playAnim('hitSpin');
+}
+function punchlowspinMiss() {
+    hitspin();
 }
 
 function punchhigh() {
@@ -58,11 +67,17 @@ function punchhigh() {
     boyfriend.playAnim('punchHigh' + doAlternate(), true);
     dad.playAnim('hitHigh', true);
 }
+function punchhighMiss() {
+    hithigh();
+}
 
 function punchhighblocked() {
     bfTop();
     boyfriend.playAnim('punchHigh' + doAlternate(), true);
     dad.playAnim('block', true);
+}
+function punchhighblockedMiss() {
+    hithigh();
 }
 
 function punchhighdodged() {
@@ -70,11 +85,17 @@ function punchhighdodged() {
     boyfriend.playAnim('punchHigh' + doAlternate(), true);
     dad.playAnim('dodge', true);
 }
+function punchhighdodgedMiss() {
+    hithigh();
+}
 
 function punchhighspin() {
     bfTop();
     boyfriend.playAnim('punchHigh' + doAlternate(), true);
     dad.playAnim('hitSpin');
+}
+function punchhighspinMiss() {
+    hitspin();
 }
 
 function blockhigh() {
@@ -82,11 +103,17 @@ function blockhigh() {
     boyfriend.playAnim('block', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
 }
+function blockhighMiss() {
+    hithigh();
+}
 
 function blocklow() {
     dadTop();
     boyfriend.playAnim('block', true);
     dad.playAnim('punchLow' + doAlternate(), true);
+}
+function blocklowMiss() {
+    hitlow();
 }
 
 function blockspin() {
@@ -94,11 +121,17 @@ function blockspin() {
     boyfriend.playAnim('block', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
 }
+function blockspinMiss() {
+    hitspin();
+}
 
 function dodgehigh() {
     dadTop();
     boyfriend.playAnim('dodge', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
+}
+function dodgehighMiss() {
+    hithigh();
 }
 
 function dodgelow() {
@@ -106,18 +139,28 @@ function dodgelow() {
     boyfriend.playAnim('dodge', true);
     dad.playAnim('punchLow' + doAlternate(), true);
 }
+function dodgelowMiss() {
+    hitlow();
+}
 
 function dodgespin() {
     dadTop();
     boyfriend.playAnim('dodge', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
 }
+function dodgespinMiss() {
+    hitspin();
+}
+
 
 function hithigh() {
     dadTop();
     boyfriend.playAnim('hitHigh', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
     FlxG.camera.shake(0.0025, 0.15);
+}
+function hithighMiss() {
+    hithigh();
 }
 
 function hitlow() {
@@ -126,12 +169,18 @@ function hitlow() {
     dad.playAnim('punchLow' + doAlternate(), true);
     FlxG.camera.shake(0.0025, 0.15);
 }
+function hitlowMiss() {
+    hitlow();
+}
 
 function hitspin() {
     dadTop();
     boyfriend.playAnim('hitSpin', true);
     dad.playAnim('punchHigh' + doAlternate(), true);
     FlxG.camera.shake(0.0025, 0.15);
+}
+function hitspinMiss() {
+    hitspin();
 }
 
 function picouppercutprep() {
@@ -160,6 +209,9 @@ function darnelluppercut() {
 function fakeout() {
     boyfriend.playAnim('fakeout', true);
     dad.playAnim('cringe', true);
+}
+function fakeoutMiss() {
+    hitHigh();
 }
 
 function taunt() {
