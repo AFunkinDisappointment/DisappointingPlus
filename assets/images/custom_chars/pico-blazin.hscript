@@ -1,0 +1,70 @@
+function init(char) {
+    char.loadTextureAtlas(hscriptPath + 'char');
+
+    char.anim.addByFrameLabel('idle', 'Idle', 24, true);
+    char.anim.addByFrameLabel('block', 'Block', 24, false);
+    char.anim.addByFrameLabel('dodge', 'Dodge', 24, false);
+    char.anim.addByFrameLabel('fakeout', 'Fake Hit', 24, false);
+    char.anim.addByFrameLabel('taunt', 'Taunt', 24, false);
+    char.anim.addByFrameLabel('taunt-hold', 'Taunt Laugh Loop', 24, true);
+    char.anim.addByFrameLabel('uppercutPrep', 'Uppercut Prep', 24, false);
+    char.anim.addByFrameLabel('uppercut', 'Uppercut Punch', 24, false);
+    char.anim.addByFrameLabel('uppercut-hold', 'Uppercut Punch Loop', 24, true);
+    char.anim.addByFrameLabel('uppercutHit', 'Uppercut Hit', 24, false);
+    char.anim.addByFrameLabel('punchHigh1', 'Punch High 1', 24, false);
+    char.anim.addByFrameLabel('punchHigh2', 'Punch High 2', 24, false);
+    char.anim.addByFrameLabel('punchLow1', 'Punch Low 1', 24, false);
+    char.anim.addByFrameLabel('punchLow2', 'Punch Low 2', 24, false);
+    char.anim.addByFrameLabel('hitHigh', 'Hit High', 24, false);
+    char.anim.addByFrameLabel('hitLow', 'Hit Low', 24, false);
+    char.anim.addByFrameLabel('hitSpin', 'Hit Spin', 24, true);
+
+    char.addOffset('idle');
+    char.addOffset('block');
+    char.addOffset('dodge');
+    char.addOffset('fakeout');
+    char.addOffset('taunt');
+    char.addOffset('taunt-hold');
+    char.addOffset('uppercutPrep');
+    char.addOffset('uppercut');
+    char.addOffset('uppercut-hold');
+    char.addOffset('uppercutHit');
+    char.addOffset('punchHigh1');
+    char.addOffset('punchHigh2');
+    char.addOffset('punchLow1');
+    char.addOffset('punchLow2');
+    char.addOffset('hitHigh');
+    char.addOffset('hitLow');
+    char.addOffset('hitSpin');
+
+    char.singPriority = ['block', 'dodge', 'fakeout', 'taunt', 'taunt-hold', 'uppercutPrep', 'uppercut', 'uppercut-hold',
+	'uppercutHit', 'punchHigh1', 'punchHigh2', 'punchLow1', 'punchLow2', 'hitHigh', 'hitLow', 'hitSpin'];
+
+    char.flipX = true;
+
+    char.playAnim('idle');
+
+    char.enemyOffsetX = -250;
+    char.enemyOffsetY = 150;
+    char.playerOffsetX = -600;
+    char.playerOffsetY = -200;
+    if (char.isPlayer) {
+        char.followCamX = -50;
+        char.followCamY = 0;
+    } else {
+        char.followCamX = 259;
+        char.followCamY = -100;
+    }
+}
+portraitOffset = [0, 0];
+dadVar = 999;
+isPixel = false;
+function sing(direction, miss, alt, char) {
+    // do nothing...
+}
+function update(elapsed, char) {
+    // do nothing...
+}
+function dance(char) {
+    char.playAnim('idle');
+}

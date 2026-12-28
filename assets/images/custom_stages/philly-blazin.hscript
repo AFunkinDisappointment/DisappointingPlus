@@ -1,0 +1,59 @@
+var scrollingSky;
+function start(song) {
+    setDefaultZoom(0.75);
+
+    FocusCamera({char: 2, y: -90, ease: 'instant'}); //, x: 50, y: -90
+
+    getHaxeActor('dad').x += 225;
+    getHaxeActor('dad').y -= 190;
+    getHaxeActor('dad').scale.set(1.75, 1.75);
+    getHaxeActor('dad').updateHitbox();
+    //getHaxeActor('bf').x += 50;
+    getHaxeActor('bf').y -= 100;
+    getHaxeActor('bf').scale.set(1.75, 1.75);
+    getHaxeActor('bf').updateHitbox();
+    getHaxeActor('bf').dance();
+
+    scrollingSky = new FlxTiledSprite(hscriptPath + 'skyBlur.png', 2000, 359, true, false);
+    scrollingSky.setPosition(-500, -120);
+    scrollingSky.scrollFactor.set();
+    addSprite(scrollingSky, BEHIND_ALL);
+    stage.addElement('sky', scrollingSky);
+
+    var bg = new FlxSprite(-600, -175).loadGraphic(hscriptPath + 'skyBlur.png');
+    bg.scrollFactor.set();
+    bg.antialiasing = true;
+    bg.scale.set(1.75, 1.75);
+    bg.updateHitbox();
+    bg.blend = 0;
+    addSprite(bg, BEHIND_ALL);
+    bg.visible = false;
+    stage.addElement('bg', bg);
+
+    var foregroundCity = new FlxSprite(-600, -175).loadGraphic(hscriptPath + 'streetBlur.png');
+    foregroundCity.scrollFactor.set();
+    foregroundCity.antialiasing = true;
+    foregroundCity.scale.set(1.75, 1.75);
+    foregroundCity.updateHitbox();
+    addSprite(foregroundCity, BEHIND_ALL);
+    stage.addElement('foregroundCity', foregroundCity);
+
+    var foregroundMultiply = foregroundCity.clone();
+    foregroundMultiply.blend = 9;
+
+    var addLighten = new FlxSprite(-600, -175).makeGraphic(2500, 2000, 0xFFFFFF);
+    addLighten.scrollFactor.set();
+    addLighten.blend = 0;
+    addSprite(addLighten, BEHIND_ALL);
+    addLighten.visible = false;
+    stage.addElement('addLighten', addLighten);
+}
+
+function update(elapsed) {
+    if (scrollingSky != null) 
+	scrollingSky.scrollX -= FlxG.elapsed * 35;
+
+    getHaxeActor('dad').color = 0xFFDEDEDE;
+    getHaxeActor('bf').color = 0xFFDEDEDE;
+    getHaxeActor('gf').color = 0xFF888888;
+}

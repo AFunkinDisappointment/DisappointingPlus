@@ -1,6 +1,5 @@
 package;
 
-
 import flixel.input.keyboard.FlxKey;
 import flixel.input.gamepad.FlxGamepadInputID;
 import flixel.util.FlxColor;
@@ -41,14 +40,12 @@ class FnkButton extends FlxTypedSpriteGroup<FlxSprite> {
                 platform = Xbox;
             } else {
 				var inputs = PlayerSettings.player1.controls.getInputsFor(Controls.controlsFromStringMap.get(button), Keys);
-                
                 useText = FlxKey.toStringMap.get(inputs[0]);
-                trace(useText);
+
                 platform = Keyboard;
             }
         }
-		switch (platform)
-		{
+		switch (platform) {
 			case Keyboard:
 				buttonImage.loadGraphic('assets/images/keycap.png');
 			default:
@@ -60,8 +57,7 @@ class FnkButton extends FlxTypedSpriteGroup<FlxSprite> {
 
 		text = new FlxText(17, 7, 0, useText, 20);
 		text.setFormat(null, 16, FlxColor.WHITE, null, OUTLINE, FlxColor.BLACK);
-		if (text.width > (buttonImage.width / 1.5))
-		{
+		if (text.width > (buttonImage.width / 1.5)) {
 			buttonImage.setGraphicSize(Std.int(text.width + text.x * 3), 50);
 			buttonImage.updateHitbox();
 		}

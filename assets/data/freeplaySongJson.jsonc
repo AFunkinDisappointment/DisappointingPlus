@@ -56,7 +56,8 @@
         "name": "Philly",
         "character": "pico",
         "week": 3
-      },{
+      },
+      {
         "name": "Blammed",
         "character": "pico",
         "week": 3
@@ -137,6 +138,11 @@
       },
       {
         "name": "2hot",
+        "character": "darnell",
+        "week": 0
+      },
+      {
+        "name": "Blazin",
         "character": "darnell",
         "week": 0
       }

@@ -91,7 +91,7 @@
     },
     {
       "name": "weekend1",
-      "songs": ["Darnell", "Lit-Up", "2hot"],
+      "songs": ["Darnell", "Lit-Up", "2hot", "Blazin"],
       "animation": "weekend1",
       "desc": "DUE DEBTS",
       "bf": "pico-player",

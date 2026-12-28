@@ -18,6 +18,7 @@ typedef TOptions = {
     var skipVictoryScreen:Bool;
     var skipModifierMenu:Bool;
     var alwaysDoCutscenes:Bool;
+    var alwaysForceReload:Bool;
     var useCustomInput:Bool;
     var singYourHeartOut:Bool;
     var modernSustains:Bool;
@@ -105,6 +106,7 @@ class OptionsHandler {
             lastOptions.skipVictoryScreen = false;
 			lastOptions.skipModifierMenu = true; // i'm going to use a special thing to do it
 			lastOptions.alwaysDoCutscenes = false;
+            lastOptions.alwaysForceReload = false;
 			lastOptions.useCustomInput = true;
             lastOptions.singYourHeartOut = false;
             lastOptions.modernSustains = true;

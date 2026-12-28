@@ -1,6 +1,71 @@
 Hey there, how's it going? I made this update log so people can actually know what I add when I update Disappointing Plus.
 Just a disclaimer, I only started making this after 1.3.0, so some of the updates before that may be wrong.
 
+1.6.0
+[Additions]
+	- Added Blazin' (Finally)
+	- Added hey's to Bopeebo (Pico Mix)
+	- Added the shit to South (Pico Mix)
+	- Updated victory screen to be like Modern FNF's results screen
+		- Still a work in progress, polish and customizability coming later
+	- Added support for songs within additional folders
+		- Example: "Bside/Bopeebo" can be a path/song name
+	- Added support for song data json being just the difficulty name
+		- Example: "bopeebo-hard.json" can now be "hard.json"
+	- Added support for 'metadata.json' files
+		- Currently:
+			- Used for the song's display name
+			- Crediting the artist and charter (artist shown in pause screen)
+	- Added support for an "almost" sprite for the intro3 part of the countdown
+		- Use "almost.png" in the uiPack
+	- Added support for "string" alt animations for notes
+		- Can play the animation: of the exact name, with the name after the singDirection and a dash (-), or with it after the singDirection with a "-alt"
+		- Examples: 
+			- note [100,2,0,"hey"] can play the "hey" animation
+			- note [12000,3,300,"censor"] can play the "singRIGHT-censor" animation
+			- note [333.334,0,0,"silly"] can play the "singLEFT-altsilly" animation
+		- Can still use numbers and true for alt animations
+	- Added 'songReset()' event for hscripts
+		- Called when the song restarts from the pause screen
+	- Added 'PlayState.forceReload' Bool variable, accessable to hscripts
+		- Determines whether or not the song/stage/etc will force the song to reload
+	- Added 'Always Force Reload' option
+		- Reverts 'Restart Song' to always reload the song
+	- Added 'forceMidscroll()' function for hscripts
+	- Added 'letterSpacing' to Alphabet class (Default: 3.0)
+	- Mouse Wheel can be used to scroll in Category/Freeplay/SaveData states
+	- Added 'bg' variable to categories
+		- Determines the path for the category's background
+
+[Bug Fixes]
+	- The menu music now plays when finishing a song and returning to menu without the victory screen (mostlys)
+	- Fixed non-default difficulties (ex: 'nightmare' diff) not playing the inst/voices of their exact difficulty
+	- The ready, set, date of pixel UI's no longer default to non-pixel versions if not given in an uiPack
+	- NewModule no longer crashes from importing modern FNF songs with no events
+	- Sustain notes no longer increment the 'Sick!!' counter
+	- Alphabet now doesn't have large spacing if created away from zero X
+	- The current combo no longer appears behind a previous combo sometimes
+	- The shown combo no longer counts one behind the real count
+	- Characters using "bf-pixel" no longer crash when dying without a "dead.png/xml"
+	- Sniper in Tank Erect stage doesn't have his drink interrupted
+
+[Changes]
+	- 'Restart Song' starts the song from the beginning instead of reloading the state
+		- Song can still be reloaded by changing difficulty or by the 'Always Force Reload' option
+	- Combo expands to the left instead of right, aligning when getting another digit
+	- "countdownPopup(num, path)" had their default numbers changed
+		- 0 > almost.png
+		- 1 > ready.png
+		- 2 > set.png
+		- 3 > go.png
+		- Other > restart.png
+	- Pause screen now has its own camera so it isn't messed up with any camHUD nonsense
+	- Updated Discord Presence information
+
+[Removals]
+	- The "Psych UI Replica" text from the Psych UI Layout
+		- An eyesore tbh
+
 1.5.4
 [Additions]
     - Added Week 7 and Weekend1 to Story Mode

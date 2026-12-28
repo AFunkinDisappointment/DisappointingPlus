@@ -1,0 +1,188 @@
+function start(song) {
+    forceMidscroll();
+}
+
+function noteLoaded(note) {
+    if (note.altNote != '0') {
+	note.noteHit = note.altNote;
+	note.altNote = '0';
+    }
+}
+
+function bfTop() {
+    /*remove(bf);
+    remove(dad);
+    addSprite(dad);
+    add(bf);*/
+}
+
+function dadTop() {
+    /*remove(dad);
+    remove(bf);
+    add(bf);
+    addSprite(dad);*/
+}
+
+function idle() {
+    dadTop();
+    boyfriend.playAnim('idle', true);
+    dad.playAnim('idle', true);
+}
+
+function punchlow() {
+    bfTop();
+    boyfriend.playAnim('punchLow' + doAlternate(), true);
+    dad.playAnim('hitLow', true);
+}
+
+function punchlowblocked() {
+    bfTop();
+    boyfriend.playAnim('punchLow' + doAlternate(), true);
+    dad.playAnim('block', true);
+}
+
+function punchlowdodged() {
+    bfTop();
+    boyfriend.playAnim('punchLow' + doAlternate(), true);
+    dad.playAnim('dodge', true);
+}
+
+function punchlowspin() {
+    bfTop();
+    boyfriend.playAnim('punchLow' + doAlternate(), true);
+    dad.playAnim('hitSpin');
+}
+
+function punchhigh() {
+    bfTop();
+    boyfriend.playAnim('punchHigh' + doAlternate(), true);
+    dad.playAnim('hitHigh', true);
+}
+
+function punchhighblocked() {
+    bfTop();
+    boyfriend.playAnim('punchHigh' + doAlternate(), true);
+    dad.playAnim('block', true);
+}
+
+function punchhighdodged() {
+    bfTop();
+    boyfriend.playAnim('punchHigh' + doAlternate(), true);
+    dad.playAnim('dodge', true);
+}
+
+function punchhighspin() {
+    bfTop();
+    boyfriend.playAnim('punchHigh' + doAlternate(), true);
+    dad.playAnim('hitSpin');
+}
+
+function blockhigh() {
+    dadTop();
+    boyfriend.playAnim('block', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+}
+
+function blocklow() {
+    dadTop();
+    boyfriend.playAnim('block', true);
+    dad.playAnim('punchLow' + doAlternate(), true);
+}
+
+function blockspin() {
+    dadTop();
+    boyfriend.playAnim('block', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+}
+
+function dodgehigh() {
+    dadTop();
+    boyfriend.playAnim('dodge', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+}
+
+function dodgelow() {
+    dadTop();
+    boyfriend.playAnim('dodge', true);
+    dad.playAnim('punchLow' + doAlternate(), true);
+}
+
+function dodgespin() {
+    dadTop();
+    boyfriend.playAnim('dodge', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+}
+
+function hithigh() {
+    dadTop();
+    boyfriend.playAnim('hitHigh', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+    FlxG.camera.shake(0.0025, 0.15);
+}
+
+function hitlow() {
+    dadTop();
+    boyfriend.playAnim('hitLow', true);
+    dad.playAnim('punchLow' + doAlternate(), true);
+    FlxG.camera.shake(0.0025, 0.15);
+}
+
+function hitspin() {
+    dadTop();
+    boyfriend.playAnim('hitSpin', true);
+    dad.playAnim('punchHigh' + doAlternate(), true);
+    FlxG.camera.shake(0.0025, 0.15);
+}
+
+function picouppercutprep() {
+    bfTop();
+    boyfriend.playAnim('uppercutPrep', true);
+}
+
+function picouppercut() {
+    bfTop();
+    boyfriend.playAnim('uppercut', true);
+    dad.playAnim('uppercutHit', true);
+}
+
+function darnelluppercutprep() {
+    boyfriend.playAnim('idle', true);
+    dad.playAnim('uppercutPrep', true);
+}
+
+function darnelluppercut() {
+    dadTop();
+    boyfriend.playAnim('uppercutHit', true);
+    dad.playAnim('uppercut', true);
+    FlxG.camera.shake(0.005, 0.25);
+}
+
+function fakeout() {
+    boyfriend.playAnim('fakeout', true);
+    dad.playAnim('cringe', true);
+}
+
+function taunt() {
+    dadTop();
+    if (boyfriend.animation.curAnim.name == 'fakeout')
+	boyfriend.playAnim('taunt', true);
+    else
+	boyfriend.playAnim('idle', true);
+
+    if (dad.animation.curAnim.name == 'cringe')
+	dad.playAnim('pissed', true);
+    else
+	dad.playAnim('idle', true);
+}
+
+function tauntforce() {
+    dadTop();
+    boyfriend.playAnim('taunt', true);
+    dad.playAnim('pissed', true);
+}
+
+var alternate = false;
+function doAlternate() {
+    alternate = !alternate;
+    return alternate ? '1' : '2';
+}

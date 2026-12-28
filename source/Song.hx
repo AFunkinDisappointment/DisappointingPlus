@@ -19,6 +19,8 @@ typedef SwagSong = {
 	var needsVoices:Bool;
 	var speed:Float;
 
+	var metadata:Null<Dynamic>;
+
 	var player1:String;
 	var player2:String;
 	var stage:String;
@@ -36,7 +38,17 @@ typedef SwagSong = {
 	var mania:Null<Int>;
 	var stageID:Null<Int>;
 }
-
+/*
+typedef Metadata = {
+	var songPath:String;
+	var songName:String;
+	var songData:SongData;
+	var player1:String;
+	var player2:String
+	var gf:String;
+	var ratings:Dynamic;
+}
+*/
 class Song {
 	public var song:String;
 	public var notes:Array<SwagSection>;
@@ -62,23 +74,40 @@ class Song {
 
 	public static function loadFromJson(jsonInput:String, ?folder:String):SwagSong {
 		var rawJson:String = "";
+		jsonInput = StringTools.replace(jsonInput, '/', '-');
 		var diffSplit = jsonInput.split('-');
-		var diffName = diffSplit[diffSplit.length - 1];
-		var daDefault = '-' + DifficultyManager.getDefaultFromName(diffName);
-		if (jsonInput != folder + daDefault && FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/" + folder.toLowerCase() + daDefault + ".json")) {
+		var diffName = '';
+		var songName = '';
+		if (diffSplit.length > 1) {
+			diffName = diffSplit.pop();
+			songName = diffSplit.join('-').toLowerCase();
+		} else
+			songName = jsonInput;
+		var daDefault = "-" + DifficultyManager.getDefaultFromName(diffName);
+		//trace("assets/data/" + folder.toLowerCase() + "/" + diffName + ".json");
+		if (FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/" + songName + daDefault + ".json")) {
 			// means this isn't normal difficulty
 			// raw json 
+			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + songName + daDefault + ".json");
 
-			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + folder.toLowerCase() + daDefault + ".json").trim();
-		} else {
-			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + jsonInput.toLowerCase() + '.json').trim();
-		}
-		
+		} else if (FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/" + diffName + ".json")) {
+			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + diffName + ".json");
+
+		} else if (FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/normal.json"))
+			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/normal.json");
+		else
+			rawJson = FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + jsonInput.toLowerCase() + ".json");
+
+		rawJson.trim();
+
 		while (!rawJson.endsWith("}")) {
 			rawJson = rawJson.substr(0, rawJson.length - 1);
 			// LOL GOING THROUGH THE BULLSHIT TO CLEAN IDK WHATS STRANGE
 		}
 		var parsedJson = parseJSONshit(rawJson);
+
+		parsedJson.metadata = getMetadata(songName, diffName);
+
 		if (parsedJson.stage == null) {
 			// sw-switch case :fuckboy:
 			parsedJson.stage = switch (parsedJson.song.toLowerCase()) {
@@ -217,7 +246,13 @@ class Song {
 		if (jsonInput != folder + daDefault) {
 			// means this isn't (daDefault) difficulty
 			// lets finally overwrite notes
-			var realJson = parseJSONshit(FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + jsonInput.toLowerCase() + '.json').trim());
+			var rawreJson = if (FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/" + diffName + ".json")) {
+				FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + diffName + ".json");
+			} else if (FNFAssets.exists("assets/data/" + folder.toLowerCase() + "/normal.json"))
+				FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/normal.json");
+			else
+				FNFAssets.getText("assets/data/" + folder.toLowerCase() + "/" + jsonInput.toLowerCase() + ".json");
+			var realJson = parseJSONshit(rawreJson.trim());
 			parsedJson.song = realJson.song;
 			parsedJson.notes = realJson.notes;
 			parsedJson.bpm = realJson.bpm;
@@ -252,5 +287,23 @@ class Song {
 	public static function parseJSONshit(rawJson:String):SwagSong {
 		var swagShit:SwagSong = cast CoolUtil.parseJson(rawJson).song;
 		return swagShit;
+	}
+
+	public static function getMetadata(songName:String, diffName:String = 'normal'):Dynamic {
+		var metadata:Dynamic = null;
+		diffName = diffName.toLowerCase();
+		final defaultDiff = DifficultyManager.getDefaultFromName(diffName);
+
+		if (FNFAssets.exists("assets/data/" + songName.toLowerCase() + "/metadata-" + diffName + ".json"))
+			metadata = "assets/data/" + songName.toLowerCase() + "/metadata-" + diffName + ".json";
+		else if (FNFAssets.exists("assets/data/" + songName.toLowerCase() + "/metadata-" + defaultDiff + ".json"))
+			metadata = "assets/data/" + songName.toLowerCase() + "/metadata-" + defaultDiff + ".json";
+		else if (FNFAssets.exists("assets/data/" + songName.toLowerCase() + "/metadata.json"))
+			metadata = "assets/data/" + songName.toLowerCase() + "/metadata.json";
+
+		if (metadata != null)
+			metadata = CoolUtil.parseJson(FNFAssets.getText(metadata));
+
+		return metadata;
 	}
 }

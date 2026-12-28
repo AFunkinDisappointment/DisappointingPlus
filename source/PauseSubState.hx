@@ -16,6 +16,7 @@ class PauseSubState extends MusicBeatSubstate {
 	var grpMenuShit:FlxTypedGroup<Alphabet>;
 
 	var songNameTxt:FlxText;
+	var artistTxt:FlxText;
 	var curDiffTxt:FlxText;
 	var deathsTxt:FlxText;
 
@@ -49,17 +50,31 @@ class PauseSubState extends MusicBeatSubstate {
 
 		makeMenuItems(menuItems);
 
-		songNameTxt = new FlxText(0, 20, FlxG.width - 10, PlayState.SONG.song, 32);
+		var daSong:String = PlayState.SONG.song;
+		final metadata:Dynamic = PlayState.SONG.metadata; //Song.getMetadata(daSong, PlayState.storyDifficultyText);
+		if (metadata != null)
+			daSong = metadata.songName;
+
+		songNameTxt = new FlxText(0, 20, FlxG.width - 10, CoolUtil.replaceArray(daSong, ['-', '/'], ' '), 32);
 		songNameTxt.font = "assets/fonts/vcr.ttf";
 		songNameTxt.alignment = RIGHT;
 		add(songNameTxt);
 
-		curDiffTxt = new FlxText(0, 55, FlxG.width - 10, "Difficulty: " + PlayState.storyDifficultyText, 32);
+		artistTxt = new FlxText(0, 20, FlxG.width - 10, "Artist: ", 32);
+		if (metadata != null && metadata.artist != null) {
+			artistTxt.y += 35;
+			artistTxt.text += metadata.artist;
+			artistTxt.font = "assets/fonts/vcr.ttf";
+			artistTxt.alignment = RIGHT;
+			add(artistTxt);
+		}
+
+		curDiffTxt = new FlxText(0, artistTxt.y + 35, FlxG.width - 10, "Difficulty: " + PlayState.storyDifficultyText, 32);
 		curDiffTxt.font = "assets/fonts/vcr.ttf";
 		curDiffTxt.alignment = RIGHT;
 		add(curDiffTxt);
 
-		deathsTxt = new FlxText(0, 90, FlxG.width - 10, PlayState.balls + " Blue Balls", 32);
+		deathsTxt = new FlxText(0, curDiffTxt.y + 35, FlxG.width - 10, PlayState.balls + " Blue Balls", 32);
 		deathsTxt.font = "assets/fonts/vcr.ttf";
 		deathsTxt.alignment = RIGHT;
 		add(deathsTxt);
@@ -103,7 +118,12 @@ class PauseSubState extends MusicBeatSubstate {
 					case "Resume":
 						close();
 					case "Restart Song":
-						FlxG.resetState();
+						if (PlayState.forceReload) {
+							FlxG.resetState();
+						} else {
+							PlayState.needsReset = true;
+							close();
+						}
 					case "Replay Cutscene":
 						PlayState.watchedCutscene = false;
 						FlxG.resetState();

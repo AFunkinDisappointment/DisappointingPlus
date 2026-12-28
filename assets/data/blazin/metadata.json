@@ -1,0 +1,9 @@
+{
+  "songName": "Blazin'",
+  "artist": "Kawai Sprite",
+  "charter": "fabs + PhantomArcade",
+  "player1": "pico-blazin",
+  "player2": "darnell-blazin",
+  "gf": "nene",
+  "ratings": { "easy": 3, "normal": 4, "hard": 5 }
+}

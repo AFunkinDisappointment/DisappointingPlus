@@ -35,7 +35,7 @@ class FreeplayState extends MusicBeatState {
 	public static var soundTest:Bool = false;
 	var vocals:FlxSound;
 	var songs:Array<SongMetadata> = [];
-	var bgs:Array<String> = [];
+	public static var bgPath:Null<String>;
 
 	var selector:FlxText;
 	static var curSelected:Int = 0;
@@ -50,14 +50,8 @@ class FreeplayState extends MusicBeatState {
 	var intendedAccuracy:Float = 0;
 	var lerpAccuracy:Float = 0;
 	var bg:FlxSprite;
-	var bgInfo:Array<String> = [];
-	var bgDir:Array<String> = [];
-	var bgNames:Array<String> = [];
-	var categoryBG:Array<String> = [];
-	var categoriesNames:Array<String> = [];
 	private var iconArray:Array<HealthIcon> = [];
 	private var starArray:Array<Array<RankStar>> = [];
-	var isPixelIcon:Array<Bool> = [];
 	var usingCategoryScreen:Bool = false;
 	var nightcoreMode:Bool = false;
 	var daycoreMode:Bool = false;
@@ -140,13 +134,6 @@ class FreeplayState extends MusicBeatState {
 			curSelected = 0;
 
 		curDifficulty = DifficultyIcons.getDefaultDiffFP();
-		/*
-			if (FlxG.sound.music != null)
-			{
-				if (!FlxG.sound.music.playing)
-					FlxG.sound.playMusic('assets/music/freakyMenu' + TitleState.soundExt);
-			}
-		 */
 		if (!FlxG.sound.music.playing) {
 			FlxG.sound.playMusic(FNFAssets.getSound('assets/music/custom_menu_music/'
 				+ CoolUtil.parseJson(FNFAssets.getJson("assets/music/custom_menu_music/custom_menu_music")).Menu
@@ -176,11 +163,10 @@ class FreeplayState extends MusicBeatState {
 
 		// imagine making a sprite and not assigning a var
 		bg =  new FlxSprite();
-		if (FNFAssets.exists('assets/images/Custom_Menu_BGs/Default/menuDesat.png')) {
-			bg.loadGraphic('assets/images/Custom_Menu_BGs/Default/menuDesat.png');
- 		} else {
+		if (bgPath != null && FNFAssets.exists('assets/images/' + bgPath + '.png'))
+			bg.loadGraphic(FNFAssets.getBitmapData('assets/images/' + bgPath + '.png'));
+ 		else
 			bg.loadGraphic('assets/images/menuDesat.png');
-		}
 		add(bg);
 		// no fancy :)
 		//curOverlay = FlxGradient.createGradientFlxSprite(FlxG.width, FlxG.height, [FlxColor.WHITE]);
@@ -321,10 +307,13 @@ class FreeplayState extends MusicBeatState {
 		if (soundTest && soundTestSong != null)
 			Conductor.songPosition += FlxG.elapsed * 1000;
 
-		if (upP)
-			changeSelection(-1);
-		if (downP)
-			changeSelection(1);
+		if (songs.length > 1) {
+			if (upP || FlxG.mouse.wheel > 0)
+				changeSelection(-1);
+			else if (downP || FlxG.mouse.wheel < 0)
+				changeSelection(1);
+		}
+
 		if (controls.LEFT_MENU)
 			changeDiff(-1);
 		if (controls.RIGHT_MENU)
@@ -410,12 +399,14 @@ class FreeplayState extends MusicBeatState {
 					daSelection = randomValue;
 				}
 				poop = songs[daSelection].songName.toLowerCase() + DifficultyIcons.getEndingFP(curDifficulty);
-				if (!FNFAssets.exists('assets/data/' + songs[daSelection].songName.toLowerCase() + '/' + poop.toLowerCase() + '.json')) {
+				/*if (!FNFAssets.exists('assets/data/' + songs[daSelection].songName.toLowerCase() + '/' + poop.toLowerCase() + '.json')
+					&& !FNFAssets.exists('assets/data/' + songs[daSelection].songName.toLowerCase() + '/' + DifficultyManager.getDiffName(curDifficulty) + '.json')
+				) {
 					// assume we pecked up the difficulty, return to default difficulty
 					trace("UH OH SONG IN SPECIFIED DIFFICULTY DOESN'T EXIST\nUSING DEFAULT DIFFICULTY");
 					poop = songs[daSelection].songName;
 					curDifficulty = DifficultyIcons.getDefaultDiffFP();
-				}
+				}*/
 				PlayState.SONG = Song.loadFromJson(poop, songs[daSelection].songName.toLowerCase());
 
 				PlayState.isStoryMode = false;
@@ -571,12 +562,14 @@ class SongMetadata {
 	public var week:Int = 0;
 	public var songCharacter:String = "";
 	public var display:String = "";
+	public var metadata:Dynamic = null;
 
 	public function new(song:String, week:Int, songCharacter:String, ?display:String) {
 		this.songName = song;
 		this.week = week;
 		this.songCharacter = songCharacter;
-		this.display = display != null ? display : song;
+		this.metadata = Song.getMetadata(song);
+		this.display = display != null ? display : (metadata != null ? metadata.songName : song);
 	}
 }
 typedef JsonMetadata = {

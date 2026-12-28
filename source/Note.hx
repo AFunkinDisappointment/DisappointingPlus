@@ -169,7 +169,7 @@ class Note extends DynamicSprite {
 	public var modifiedByLua:Bool = false;
 	public var funnyMode:Bool = false;
 	public var noteScore:Float = 1;
-	public var altNote:Bool = false;
+	public var altNote:String = "0";
 	public var altNum:Int = 0;
 	public var isPixel:Bool = false;
 	public var normalSize:Float = 0.7;

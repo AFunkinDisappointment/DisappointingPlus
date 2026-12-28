@@ -24,20 +24,18 @@ import haxe.Json;
 import tjson.TJSON;
 using StringTools;
 
-class CategoryState extends MusicBeatState
-{
+class CategoryState extends MusicBeatState {
 	var categories:Array<String> = [];
 	public static var choosingFor:String = "freeplay";
 	var categorySongs:Array<Array<OneOfTwo<JsonMetadata, String>>> =[];
-	var categorybgs:Array<Array<String>> =[];
+	var categorybgs:Array<String> =[];
 	var selector:FlxText;
 	static var curSelected:Int = 0;
 
 	private var grpSongs:FlxTypedGroup<Alphabet>;
 	private var curPlaying:Bool = false;
 
-	override function create()
-	{
+	override function create() {
 		// it's a js file to make syntax highlighting acceptable
 		#if windows
 		// Updating Discord Rich Presence
@@ -48,13 +46,14 @@ class CategoryState extends MusicBeatState
 			for (category in epicCategoryJs) {
 				categories.push(category.name);
 				categorySongs.push(category.songs);
-				categorybgs.push(category.bgs);
+				categorybgs.push(category.bg);
 			}
 		} else {
 			// just set freeplay states songs to the only category
 			trace(epicCategoryJs[0].songs);
-			trace(epicCategoryJs[0].Bg);
+			trace(epicCategoryJs[0].bg);
 			FreeplayState.currentSongList = epicCategoryJs[0].songs;
+			FreeplayState.bgPath = epicCategoryJs[0].bg;
 			LoadingState.loadAndSwitchState(new FreeplayState());
 		}
 
@@ -77,8 +76,7 @@ class CategoryState extends MusicBeatState
 		grpSongs = new FlxTypedGroup<Alphabet>();
 		add(grpSongs);
 
-		for (i in 0...categories.length)
-		{
+		for (i in 0...categories.length) {
 			var songText:Alphabet = new Alphabet(0, (70 * i) + 30, categories[i], true, false);
 			songText.isMenuItem = true;
 			songText.targetY = i;
@@ -119,50 +117,36 @@ class CategoryState extends MusicBeatState
 		super.create();
 	}
 
-	override function update(elapsed:Float)
-	{
+	override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (FlxG.sound.music.volume < 0.7)
-		{
 			FlxG.sound.music.volume += 0.5 * FlxG.elapsed;
-		}
-
 
 		var upP = controls.UP_MENU;
 		var downP = controls.DOWN_MENU;
 		var accepted = controls.ACCEPT;
 
-		if (upP)
-		{
+		if (upP || FlxG.mouse.wheel > 0)
 			changeSelection(-1);
-		}
-		if (downP)
-		{
+		else if (downP || FlxG.mouse.wheel < 0)
 			changeSelection(1);
-		}
 
-
-		if (controls.BACK)
-		{
+		if (controls.BACK) {
 			LoadingState.loadAndSwitchState(new MainMenuState());
 		}
 		// make sure it isn't a header
 		
-		if (accepted && categorySongs[curSelected].length > 0 && choosingFor == "freeplay")
-		{
+		if (accepted && categorySongs[curSelected].length > 0 && choosingFor == "freeplay") {
 			var songsButData:Array<JsonMetadata> = [];
 			if (categories[curSelected] == 'All') {
 			    songsButData.push({name: "Random-Song", week: 0, character: "bf"});
 				for (i in 1...categories.length) {
 					for (song in categorySongs[i]) {
-						if ((song is String))
-						{
+						if ((song is String)) {
 							// we have to generate our own metadata
 							songsButData.push({name: song, week: -1, character: "face"});
-						}
-						else
-						{
+						} else {
 							songsButData.push(cast(song : JsonMetadata));
 						}
 					}
@@ -179,6 +163,7 @@ class CategoryState extends MusicBeatState
 			}
 			FreeplayState.curCategory = categories[curSelected];
 			FreeplayState.currentSongList = songsButData;
+			FreeplayState.bgPath = categorybgs[curSelected];
 			LoadingState.loadAndSwitchState(new FreeplayState());
 
 		} else if (accepted && categorySongs[curSelected].length > 0) {
@@ -198,9 +183,7 @@ class CategoryState extends MusicBeatState
 	}
 
 
-	function changeSelection(change:Int = 0)
-	{
-
+	function changeSelection(change:Int = 0) {
 		FlxG.sound.play('assets/sounds/scrollMenu' + TitleState.soundExt, 0.4);
 
 		curSelected += change;
@@ -213,16 +196,14 @@ class CategoryState extends MusicBeatState
 		// selector.y = (70 * curSelected) + 30;
 		var bullShit:Int = 0;
 
-		for (item in grpSongs.members)
-		{
+		for (item in grpSongs.members) {
 			item.targetY = bullShit - curSelected;
 			bullShit++;
 
 			item.alpha = 0.6;
 			// item.setGraphicSize(Std.int(item.width * 0.8));
 
-			if (item.targetY == 0)
-			{
+			if (item.targetY == 0) {
 				item.alpha = 1;
 				// item.setGraphicSize(Std.int(item.width));
 			}

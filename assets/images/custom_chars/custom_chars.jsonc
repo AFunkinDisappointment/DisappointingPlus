@@ -130,8 +130,8 @@
     "icons": "pico",
     "colors": ["#99FF7D"]
   },
-  "pico-speaker": {
-    "like": "pico-speaker",
+  "pico-blazin": {
+    "like": "pico-blazin",
     "icons": "pico",
     "colors": ["#99FF7D"]
   },
@@ -170,6 +170,11 @@
   "darnell": {
     "like": "darnell",
     "icons": [0,1,2,3],
+    "colors": ["#735EB0"]
+  },
+  "darnell-blazin": {
+    "like": "darnell-blazin",
+    "icons": "darnell",
     "colors": ["#735EB0"]
   },
   "otis-speaker": {

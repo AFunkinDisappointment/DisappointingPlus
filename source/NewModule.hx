@@ -50,6 +50,7 @@ class NewModule extends MusicBeatState
 {
 	var transferButton:FlxUIButton;
 	var charTextField:FlxUIInputText;
+	var sortCharsButton:FlxUIButton;
 
 	var newName:FlxUIInputText;
 	var likeness:FlxUIInputText;
@@ -109,6 +110,11 @@ class NewModule extends MusicBeatState
 			});
 		});
 		add(transferButton);
+
+		sortCharsButton = new FlxUIButton(500, transferButton.y + 150, "Sort Chars", function():Void {
+			CoolUtil.formatCustomChars();
+		});
+		add(sortCharsButton);
 
 		// Modern to old FNF charts
 
@@ -253,7 +259,8 @@ class NewModule extends MusicBeatState
 			forceJudgements: false,
 			convertMineToNuke: false,
 			mania: 0,
-			stageID: 0
+			stageID: 0,
+			metadata: null
 		};
 
 		basesong.song = metadata.songName;
@@ -296,7 +303,8 @@ class NewModule extends MusicBeatState
 				forceJudgements: false,
 				convertMineToNuke: false,
 				mania: 0,
-				stageID: 0
+				stageID: 0,
+				metadata: null
 			};
 
 			newsong.speed = Reflect.field(charts.scrollSpeed, diff) != null ? Reflect.field(charts.scrollSpeed, diff) : 1;
@@ -322,20 +330,27 @@ class NewModule extends MusicBeatState
 
 			for (note in notepacket) {
 				var secNum = Math.floor(note.t/sillycrochet + 0.03125); //adding a half step
-				var newnote = [note.t, note.d];
+				var newnote:Array<Dynamic> = [note.t, note.d];
 				if (note.l != null && note.l != 0)
 					newnote[2] = note.l;
 				if (note.k != null) {
 					if (note.l == null || note.l == 0)
 						newnote[2] = 0;
 					newnote[3] = switch(note.k) { // most special notes can be handled with alt nums
-						case 'weekend-1-kickcan' | 'weekend-1-firegun':
+						case 'mom':
+							1;
+						case 'weekend-1-lightcan':
+							1;
+						case 'weekend-1-kickcan':
 							2;
 						case 'weekend-1-kneecan':
 							3;
+						case 'weekend-1-firegun':
+							2;
 						default:
-							1;
+							note.k;
 					};
+					newnote[3] = StringTools.replace(newnote[3], 'weekend-1-', '');
 				}
 				newsong.notes[secNum].sectionNotes.push(newnote);
 			}
@@ -344,109 +359,110 @@ class NewModule extends MusicBeatState
 		}
 
 		var events:Array<Dynamic> = charts.events;
-
-		var dasteps:Array<Int> = [];
-		//var eventnotes:Array<String> = [];
-		var eventnotes:Map<Int, Array<String>>;
-		eventnotes = new Map<Int, Array<String>>();
-		var lastFocus = false;
-		for (event in events) {
-			var daStep = Std.int(Conductor.timeToSteps(event.t, true, basesong.bpm));
-			if (!eventnotes.exists(daStep)) {
-				eventnotes[daStep] = [];
-				dasteps.push(daStep);
-			}
-			var info = event.v;
-			var danote = null;
-			switch(event.e) {
-				case 'FocusCamera':
-					var sillyWorkaround:String = '{';
-					sillyWorkaround += info.char != null ? 'char: ' + info.char + ', ' : '';
-					sillyWorkaround += (info.x != null && info.x != 0) ? 'x: ' + info.x + ', ' : '';
-					sillyWorkaround += (info.y != null && info.y != 0) ? 'y: ' + info.y + ', ' : '';
-					sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
-					sillyWorkaround += (info.ease != null && info.ease.toLowerCase() != 'classic') ? "ease: '" + info.ease + "', " : '';
-					if (sillyWorkaround.length > 1)
-						sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
-					sillyWorkaround += '}';
-					/*if (daStep % 16 == 0 && info.x == 0 && info.y == 0 && info.ease.toLowerCase() == 'classic' && info.char < 2) {
-						for (diff in songStorage) {
-							var section = diff[1].notes[Std.int(daStep/16)];
-							section.mustHitSection = info.char == 0 ? true : false;
-							if (!section.mustHitSection) {
-								var sectionNotes:Array<Dynamic> = section.sectionNotes;
-								for (note in sectionNotes) {
-									note[1] = (note[1] + 4) % 8;
+		if (events != null && events.length > 0) {
+			var dasteps:Array<Int> = [];
+			//var eventnotes:Array<String> = [];
+			var eventnotes:Map<Int, Array<String>>;
+			eventnotes = new Map<Int, Array<String>>();
+			var lastFocus = false;
+			for (event in events) {
+				var daStep = Std.int(Conductor.timeToSteps(event.t, true, basesong.bpm));
+				if (!eventnotes.exists(daStep)) {
+					eventnotes[daStep] = [];
+					dasteps.push(daStep);
+				}
+				var info = event.v;
+				var danote = null;
+				switch(event.e) {
+					case 'FocusCamera':
+						var sillyWorkaround:String = '{';
+						sillyWorkaround += info.char != null ? 'char: ' + info.char + ', ' : '';
+						sillyWorkaround += (info.x != null && info.x != 0) ? 'x: ' + info.x + ', ' : '';
+						sillyWorkaround += (info.y != null && info.y != 0) ? 'y: ' + info.y + ', ' : '';
+						sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
+						sillyWorkaround += (info.ease != null && info.ease.toLowerCase() != 'classic') ? "ease: '" + info.ease + "', " : '';
+						if (sillyWorkaround.length > 1)
+							sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
+						sillyWorkaround += '}';
+						/*if (daStep % 16 == 0 && info.x == 0 && info.y == 0 && info.ease.toLowerCase() == 'classic' && info.char < 2) {
+							for (diff in songStorage) {
+								var section = diff[1].notes[Std.int(daStep/16)];
+								section.mustHitSection = info.char == 0 ? true : false;
+								if (!section.mustHitSection) {
+									var sectionNotes:Array<Dynamic> = section.sectionNotes;
+									for (note in sectionNotes) {
+										note[1] = (note[1] + 4) % 8;
+									}
 								}
 							}
-						}
-						if (lastFocus)
-							danote = 'FocusCamera(0, 0, -2);';
-						lastFocus = false;
-					} else {*/
-						danote = 'FocusCamera(' + sillyWorkaround + ');';
-						//lastFocus = true;
-					//}
-				case 'ZoomCamera':
-					var sillyWorkaround:String = '{';
-					sillyWorkaround += (info.zoom != null && info.zoom != 1) ? 'zoom: ' + info.zoom + ', ' : '';
-					sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
-					sillyWorkaround += (info.ease != null && info.ease != 'classic') ? "ease: '" + info.ease + "', " : '';
-					sillyWorkaround += info.mode != null ? "mode: '" + info.mode + "', " : '';
-					if (sillyWorkaround.length > 1)
+							if (lastFocus)
+								danote = 'FocusCamera(0, 0, -2);';
+							lastFocus = false;
+						} else {*/
+							danote = 'FocusCamera(' + sillyWorkaround + ');';
+							//lastFocus = true;
+						//}
+					case 'ZoomCamera':
+						var sillyWorkaround:String = '{';
+						sillyWorkaround += (info.zoom != null && info.zoom != 1) ? 'zoom: ' + info.zoom + ', ' : '';
+						sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
+						sillyWorkaround += (info.ease != null && info.ease != 'classic') ? "ease: '" + info.ease + "', " : '';
+						sillyWorkaround += info.mode != null ? "mode: '" + info.mode + "', " : '';
+						if (sillyWorkaround.length > 1)
+							sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
+						sillyWorkaround += '}';
+						danote = 'ZoomCamera(' + sillyWorkaround + ');';
+					case 'SetCameraBop':
+						var sillyWorkaround:String = '{';
+						sillyWorkaround += (info.rate != null && info.rate != 4) ? 'rate: ' + info.rate + ', ' : '';
+						sillyWorkaround += (info.intensity != null && info.intensity != 1) ? 'intensity: ' + info.intensity + ', ' : '';
+						if (sillyWorkaround.length > 1)
 						sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
-					sillyWorkaround += '}';
-					danote = 'ZoomCamera(' + sillyWorkaround + ');';
-				case 'SetCameraBop':
-					var sillyWorkaround:String = '{';
-					sillyWorkaround += (info.rate != null && info.rate != 4) ? 'rate: ' + info.rate + ', ' : '';
-					sillyWorkaround += (info.intensity != null && info.intensity != 1) ? 'intensity: ' + info.intensity + ', ' : '';
-					if (sillyWorkaround.length > 1)
-					sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
-					sillyWorkaround += '}';
-					danote = 'SetCameraBop(' + sillyWorkaround + ');';
-				case 'ScrollSpeed':
-					var sillyWorkaround:String = '{';
-					sillyWorkaround += (info.scroll != null && info.scroll != 1) ? 'scroll: ' + info.scroll + ', ' : '';
-					sillyWorkaround += info.strumline != null ? 'strumline: ' + info.strumline + ', ': '';
-					sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
-					sillyWorkaround += (info.ease != null && info.ease != 'linear') ? "ease: '" + info.ease + "', " : '';
-					sillyWorkaround += info.absolute != null ? "absolute: '" + info.absolute + "', " : '';
-					if (sillyWorkaround.length > 1)
-						sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
-					sillyWorkaround += '}';
-				case 'PlayAnimation':
-					danote = info.target + '.playAnim("' + info.anim + '", ' + info.force + ');';
-				default:
-					danote = '// ' + event.e + ' ' + event.v;
+						sillyWorkaround += '}';
+						danote = 'SetCameraBop(' + sillyWorkaround + ');';
+					case 'ScrollSpeed':
+						var sillyWorkaround:String = '{';
+						sillyWorkaround += (info.scroll != null && info.scroll != 1) ? 'scroll: ' + info.scroll + ', ' : '';
+						sillyWorkaround += info.strumline != null ? 'strumline: ' + info.strumline + ', ': '';
+						sillyWorkaround += (info.duration != null && info.duration != 4) ? 'duration: ' + info.duration + ', ' : '';
+						sillyWorkaround += (info.ease != null && info.ease != 'linear') ? "ease: '" + info.ease + "', " : '';
+						sillyWorkaround += info.absolute != null ? "absolute: '" + info.absolute + "', " : '';
+						if (sillyWorkaround.length > 1)
+							sillyWorkaround = sillyWorkaround.substr(0, sillyWorkaround.length - 2);
+						sillyWorkaround += '}';
+					case 'PlayAnimation':
+						danote = info.target + '.playAnim("' + info.anim + '", ' + info.force + ');';
+					default:
+						danote = '// ' + event.e + ' ' + event.v;
+				}
+				if (danote != null)
+					eventnotes[daStep].push(danote);
+				else {
+					eventnotes[daStep] = null;
+					dasteps.pop();
+				}
 			}
-			if (danote != null)
-				eventnotes[daStep].push(danote);
-			else {
-				eventnotes[daStep] = null;
-				dasteps.pop();
-			}
-		}
-		dasteps.sort(function (Obj1, Obj2) {return FlxSort.byValues(FlxSort.ASCENDING, Obj1, Obj2);});
+			dasteps.sort(function (Obj1, Obj2) {return FlxSort.byValues(FlxSort.ASCENDING, Obj1, Obj2);});
 
-		var hscriptlayout = '';
-		if (dasteps[0] == 0) {
-			hscriptlayout += 'function start(song) {';
-			for (event in eventnotes[0]) {
-				hscriptlayout += '\n    ' + event;
+			var hscriptlayout = '';
+			if (dasteps[0] == 0) {
+				hscriptlayout += 'function start(song) {';
+				for (event in eventnotes[0]) {
+					hscriptlayout += '\n    ' + event;
+				}
+				hscriptlayout += '\n}\n\n';
+				dasteps.shift();
 			}
-			hscriptlayout += '\n}\n\n';
-			dasteps.shift();
-		}
-		hscriptlayout += 'function stepHit(step) {\n    switch(step) {';
-		for (entry in dasteps) {
-			hscriptlayout += '\n	case ' + entry + ':';
-			for (event in eventnotes[entry]) {
-				hscriptlayout += '\n		' + event;
+			hscriptlayout += 'function stepHit(step) {\n    switch(step) {';
+			for (entry in dasteps) {
+				hscriptlayout += '\n	case ' + entry + ':';
+				for (event in eventnotes[entry]) {
+					hscriptlayout += '\n		' + event;
+				}
 			}
+			hscriptlayout += '\n    }\n}';
+			songStorage.push(['events', hscriptlayout]);
 		}
-		hscriptlayout += '\n    }\n}';
-		songStorage.push(['events', hscriptlayout]);
 
 		FlxTimer.wait(0.5, function() {
 			for (song in 0...songStorage.length) {
@@ -487,7 +503,8 @@ class NewModule extends MusicBeatState
 			forceJudgements: false,
 			convertMineToNuke: false,
 			mania: 0,
-			stageID: 0
+			stageID: 0,
+			metadata: null
 		};
 
 		trace('basesong');

@@ -81,6 +81,7 @@ class Character extends DisSprite {
 	public var midpointX:Int = 0;
 	public var midpointY:Int = 0;
 	public var holdTimer:Float = 0;
+	public var dadVar(get, default):Float = 4;
 	public var animationNotes:Array<Dynamic> = [];
 	public var singPriority:Array<String> = [];
 	public var noDanceAnims:Array<String> = ['cheer', 'fawn', 'sad'];
@@ -136,6 +137,11 @@ class Character extends DisSprite {
 			return stunned;
 		return false;
 	}
+	function get_dadVar():Float {
+		if (interp != null)
+			dadVar = interp.variables.get("dadVar");
+		return dadVar;
+	}
 	function callInterp(func_name:String, args:Array<Dynamic>) {
 		if (interp == null) return;
 		if (!interp.variables.exists(func_name)) return;
@@ -184,20 +190,20 @@ class Character extends DisSprite {
 			// Doesn't flip for BF, since his are already in the right place???
 			if (!likeBf && !isDie && animation.getByName('singRIGHT') != null) {
 				// var animArray
-				var oldRight = animation.getByName('singRIGHT').frames;
+				final oldRight = animation.getByName('singRIGHT').frames;
 				animation.getByName('singRIGHT').frames = animation.getByName('singLEFT').frames;
 				animation.getByName('singLEFT').frames = oldRight;
 
 				// IF THEY HAVE MISS ANIMATIONS??
 				if (animation.getByName('singRIGHTmiss') != null) {
-					var oldMiss = animation.getByName('singRIGHTmiss').frames;
+					final oldMiss = animation.getByName('singRIGHTmiss').frames;
 					animation.getByName('singRIGHTmiss').frames = animation.getByName('singLEFTmiss').frames;
 					animation.getByName('singLEFTmiss').frames = oldMiss;
 				}
 
 				// IF THEY HAVE HOLD ANIMATIONS?!?!
 				if (animation.getByName('singRIGHT-hold') != null) {
-					var oldHold = animation.getByName('singRIGHT-hold').frames;
+					final oldHold = animation.getByName('singRIGHT-hold').frames;
 					animation.getByName('singRIGHT-hold').frames = animation.getByName('singLEFT-hold').frames;
 					animation.getByName('singLEFT-hold').frames = oldHold;
 				}
@@ -208,7 +214,7 @@ class Character extends DisSprite {
 		var charJson = CoolUtil.parseJson(FNFAssets.getJson('assets/images/custom_chars/custom_chars'));
 		return (Reflect.hasField(charJson, character) && FileSystem.exists('assets/images/custom_chars/' + character));
 	}
-	public function sing(direction:Int, ?miss:Bool=false, ?alt:Int=0) {
+	public function sing(direction:Int, ?miss:Bool=false, ?alt:String="false") {
 		var directName:String = switch (direction % 4) {
 			case 0:
 				"singLEFT";
@@ -228,21 +234,21 @@ class Character extends DisSprite {
 			missName = "miss";
 			if (animation.getByName(directName + missName) != null)
 				missSupported = true;
-			if (alt > 0) {
+			/*if (alt > 0) {
 				if (alt == 1 && animation.getByName(directName + missName + '-alt') != null)
 					missAltSupported = true;
 				else if (alt > 1 && animation.getByName(directName + missName + "-alt" + alt) != null)
 					missAltSupported = true;
-			}
-			if (missSupported && (alt == 0 || missAltSupported))
+			}*/
+			if (missSupported)
 				directName += missName;
 		} 
-		if (alt > 0 && (!miss || missAltSupported)) {
+		/*if (alt > 0 && (!miss || missAltSupported)) {
 			if (alt == 1 && animation.getByName(directName + '-alt') != null)
 				directName += "-alt";
 			else if (alt > 1 && animation.getByName(directName + "-alt" + alt) != null)
 				directName += "-alt" + alt;
-		}
+		}*/
 		// if we have to miss, but miss isn't supported...
 		if (miss && !(missSupported)) {
 			// first, we don't want to be using alt, which is already handled.
@@ -252,19 +258,18 @@ class Character extends DisSprite {
 		} else if (color == 0xCFAFFF) {
 			color = FlxColor.WHITE;
 		}
-		if (alt > 0) {
-			if (alt == 1 && animation.getByName(directName + '-alt') != null)
-				directName += "-alt";
-			else if (alt > 1 &&  animation.getByName(directName + "-alt" + alt) != null)
-				directName += "-alt" + alt;
+		if (alt != null) {
+			if (animation.getByName(alt) != null)
+				directName = alt;
+			else if (animation.getByName(directName + '-${alt}') != null)
+				directName += '-${alt}';
+			else if (animation.getByName(directName + '-alt${alt}') != null)
+				directName += '-alt${alt}';
 		}
 		callInterp("sing", [direction, miss, alt, this]);
 		playAnim(directName, true);
 	}
 	override function update(elapsed:Float) {
-		//curCharacter = curCharacter.trim();
-		//var charJson:Dynamic = Json.parse(Assets.getText('assets/images/custom_chars/custom_chars.json'));
-		//var animJson = File.getContent("assets/images/custom_chars/"+Reflect.field(charJson,curCharacter).like+".json");
 		if (beingControlled) {
 			if (!debugMode) {
 				if (animation.curAnim.name.startsWith('sing') || singPriority.contains(animation.curAnim.name))
@@ -280,14 +285,10 @@ class Character extends DisSprite {
 				if (animation.curAnim.name == 'firstDeath' && animation.curAnim.finished)
 					playAnim('deathLoop');
 			}
-		}
-		if (!beingControlled) {
+		} else {
 			if (animation.curAnim != null && (animation.curAnim.name.startsWith('sing') || singPriority.contains(animation.curAnim.name)))
 				holdTimer += elapsed;
 
-			var dadVar:Float = 4;
-			if (interp != null)
-				dadVar = interp.variables.get("dadVar");
 			if (holdTimer >= Conductor.stepCrochet * dadVar * 0.001) {
 				dance();
 				holdTimer = 0;
@@ -443,7 +444,7 @@ class Character extends DisSprite {
 		interp.variables.set("Level_Sadness", Level_Sadness);
 		interp.variables.set("Level_Sing", Level_Sing);
 		interp.variables.set("portraitOffset", [0, 0]);
-		interp.variables.set("dadVar", 4.0);
+		interp.variables.set("dadVar", 4);
 		interp.variables.set("isPixel", false);
 		interp.variables.set("colors", [FlxColor.CYAN]);
 		interp.execute(program);

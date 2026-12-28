@@ -49,11 +49,13 @@ class DifficultyManager {
     }
 
     public static function addSongSupport(song:String) {
-        supportedDiff.set(song.toLowerCase(), []);
+        song = song.toLowerCase();
+        supportedDiff.set(song, []);
         for (diff in 0...diffJson.difficulties.length) {
-            if (FNFAssets.exists('assets/data/${song.toLowerCase()}/${song.toLowerCase()+getDiffEnding(diff)}.json')) {
+            if (FNFAssets.exists('assets/data/${song}/${StringTools.replace(song, '/', '-')+getDiffEnding(diff)}.json')
+                || FNFAssets.exists('assets/data/${song}/${getDiffName(diff)}.json')) {
                 // : )
-                supportedDiff.get(song.toLowerCase()).push(diff);
+                supportedDiff.get(song).push(diff);
             }
         }
     }

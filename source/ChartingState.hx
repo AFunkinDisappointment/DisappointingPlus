@@ -195,6 +195,7 @@ class ChartingState extends MusicBeatState {
 				player2: 'dad',
 				stage: 'stage',
 				gf: 'gf',
+				metadata: null,
 				isHey: false,
 				isCheer: false,
 				isSpooky: false,
@@ -565,6 +566,7 @@ class ChartingState extends MusicBeatState {
 
 	var stepperSusLength:FlxUINumericStepper;
 	var stepperAltNote:FlxUINumericStepper;
+	var altNoteTextField:FlxUIInputText;
 	var roundStrumTimeButton:FlxButton;
 	var rawNoteTxt:FlxText;
 	function addNoteUI():Void {
@@ -581,6 +583,20 @@ class ChartingState extends MusicBeatState {
 		stepperAltNote = new FlxUINumericStepper(10, 90, 1, 0, 0, 999, 0);
 		stepperAltNote.value = 0;
 		stepperAltNote.name = 'alt_anim_note';
+		altNoteTextField = new FlxUIInputText(10, 110, 70, "0", 8);
+		altNoteTextField.focusLost = function() {
+			if (curSelectedNote != null) {
+				curSelectedNote[3] = altNoteTextField.text;
+				updateNoteUI();
+				/*if (altNoteTextField.text == '0') {
+					isAltNoteCheck.checked = false;
+					stepperAltNote.value = 0;
+				} else {
+					isAltNoteCheck.checked = true;
+					stepperAltNote.value = Std.parseFloat(altNoteTextField.text);
+				}*/
+			}
+		}
 
 		var roundStrumTimeButton:FlxButton = new FlxButton(10, 200, "Round Strum Time", function() {
 			if (curSelectedNote == null) return;
@@ -614,6 +630,7 @@ class ChartingState extends MusicBeatState {
 		tab_group_note.add(stepperSusLength);
 		tab_group_note.add(isAltNoteCheck);
 		tab_group_note.add(stepperAltNote);
+		tab_group_note.add(altNoteTextField);
 		tab_group_note.add(roundStrumTimeButton);
 		tab_group_note.add(noteTypeButton);
 		tab_group_note.add(rawNoteTxt);
@@ -950,7 +967,8 @@ class ChartingState extends MusicBeatState {
 		if (!typingShit.hasFocus && !player1TextField.hasFocus 
 		&& !player2TextField.hasFocus && !gfTextField.hasFocus 
 		&& !stageTextField.hasFocus && !cutsceneTextField.hasFocus 
-		&& !uiTextField.hasFocus && (charDropdown == null || !charDropdown.searchBox.hasFocus)) {
+		&& !uiTextField.hasFocus && !altNoteTextField.hasFocus
+		&& (charDropdown == null || !charDropdown.searchBox.hasFocus)) {
 			if (FlxG.keys.justPressed.E) 
 				changeNoteSustain(Conductor.stepCrochet);
 			if (FlxG.keys.justPressed.Q)
@@ -1279,6 +1297,7 @@ class ChartingState extends MusicBeatState {
 			// null is falsy
 			isAltNoteCheck.checked = cast curSelectedNote[3];
 			stepperAltNote.value = curSelectedNote[3] != null ? curSelectedNote[3] : 0;
+			altNoteTextField.text = cast curSelectedNote[3];
 			rawNoteTxt.text = curSelectedNote.toString();
 		}
 	}

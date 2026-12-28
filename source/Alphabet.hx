@@ -42,6 +42,7 @@ class Alphabet extends FlxSpriteGroup {
 	var splitWords:Array<String> = [];
 
 	var isBold:Bool = false;
+	var letterSpacing:Float = 3;
 
 	public function new(x:Float, y:Float, text:String = "", ?bold:Bool = false, ?typed:Bool = false, ?stepped:Bool = true, ?alignX:Float = 90, ?alignY:Float = 0.48, ?drawHypens:Bool = false, ?wheel:Bool = false) {
 		super(x, y);
@@ -58,7 +59,7 @@ class Alphabet extends FlxSpriteGroup {
 		groupX = alignX;
 		groupY = alignY;
 		this.drawHypens = drawHypens;
-		if (text != ""){
+		if (text != "") {
 			if (typed)
 				startTypedText();
 			else
@@ -90,7 +91,7 @@ class Alphabet extends FlxSpriteGroup {
 			// }
 			// doing dummy character bs because idk how for loops in haxe work
 			var dummyCharacter = character;
-			if (dummyCharacter == " " || (dummyCharacter == "-" && !drawHypens)) {
+			if (dummyCharacter == " " || ((dummyCharacter == "-" || dummyCharacter == "/") && !drawHypens)) {
 				lastWasSpace = true;
 				continue;
 			}
@@ -120,7 +121,7 @@ class Alphabet extends FlxSpriteGroup {
 				// if (AlphaCharacter.alphabet.contains(character.toLowerCase()))
 			{
 				if (lastSprite != null)
-					xPos = lastSprite.x + lastSprite.width;
+					xPos += lastSprite.width + letterSpacing;
 
 				if (lastWasSpace) {
 					xPos += 40;
@@ -306,7 +307,6 @@ class AlphaCharacter extends FlxSprite {
 					y += 50;
 				case "'":
 					animName = "apostraphie bold";
-					y -= 0;
 				case "?":
 					animName = "question mark bold";
 				case "!":
@@ -383,7 +383,6 @@ class AlphaCharacter extends FlxSprite {
 			case "'":
 				animation.addByPrefix(letter, 'apostraphie', 24);
 				animation.play(letter);
-				y -= 0;
 			case "?":
 				animation.addByPrefix(letter, 'question mark', 24);
 				animation.play(letter);

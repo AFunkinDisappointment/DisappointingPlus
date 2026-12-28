@@ -431,7 +431,7 @@ class StoryMenuState extends MusicBeatState {
 
 		grpDifficulty.activeDiff.alpha = 0;
 		grpDifficulty.activeDiff.y = leftArrow.y - 15;
-		rightArrow.setPosition(grpDifficulty.activeDiff.x + grpDifficulty.activeDiff.width + 50, leftArrow.y);
+		//rightArrow.setPosition(grpDifficulty.activeDiff.x + grpDifficulty.activeDiff.width + 50, leftArrow.y);
 		intendedScore = Highscore.getWeekScore(weekNames[curWeek], curDifficulty);
 		intendedAccuracy = Highscore.getWeekAccuracy(weekNames[curWeek], curDifficulty);
 

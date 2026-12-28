@@ -324,7 +324,7 @@ function beatHit(beat) {
 	if (beat % 2 == 0) {
 	    if (FlxG.random.bool(2))
 	        sniper.animation.play('sip', true);
-	    else
+	    else if (sniper.animation.curAnim.name != 'sip' || sniper.animation.curAnim.finished)
 	        sniper.dance();
 	    guy.dance();
 	}

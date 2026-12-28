@@ -44,8 +44,7 @@ class CoolUtil {
 			'": {\n    "like": "', 
 			'",\n    "icons": ',
 			',\n    "colors": [',
-			']\n  },',
-			'],\n    "iconbop": ',
+			',\n    "iconbop": ',
 			'\n  },'
 		];
 
@@ -53,30 +52,45 @@ class CoolUtil {
 		for (i in 0...daFields.length) {
 			var char = daFields[i];
 			trace(char);
+			finalString += components[0] + char;
+
 			var like = Reflect.field(epicCharFile, char).like;
 			trace(like);
+			finalString += components[1] + like;
+
 			var icons = Reflect.field(epicCharFile, char).icons;
-			if ((icons is String))
+			icons = icons.toString();
+			if (icons.charAt(0) != '[')
+				icons = '"' + icons + '"';
+			/*if ((icons is String))
 				icons = '"' + icons + '"';
 			else
-				icons = icons.toString();
+				icons = icons.toString();*/
 			trace(icons);
+			finalString += components[2] + icons;
 			
 			var colors = Reflect.field(epicCharFile, char).colors;
 			trace(colors);
-			var fixedColors = '';
-			for(i in 0...colors.length) {
-				fixedColors += '"' + colors[i] + '"';
-				if (i != colors.length-1)
-					fixedColors += ',';
+			if (colors != null) {
+				var fixedColors = '';
+				for(i2 in 0...colors.length) {
+					fixedColors += '"' + colors[i2] + '"';
+					if (i2 != colors.length-1)
+						fixedColors += ',';
+				}
+				trace(fixedColors);
+				finalString += components[3] + fixedColors + ']';
 			}
-			trace(fixedColors);
 
 			var iconbop = Reflect.field(epicCharFile, char).iconbop;
-			if (iconbop != null) {
+			if (iconbop != null)
+				finalString += components[4] + iconbop;
+
+			finalString += components[5];
+			/*if (iconbop != null) {
 				finalString += components[0] + char + components[1] + like + components[2] + icons + components[3] + fixedColors + components[5] + iconbop + components[6];
 			} else
-				finalString += components[0] + char + components[1] + like + components[2] + icons + components[3] + fixedColors + components[4];
+				finalString += components[0] + char + components[1] + like + components[2] + icons + components[3] + fixedColors + components[4];*/
 		}
 
 		finalString += '\n}';
@@ -188,6 +202,14 @@ class CoolUtil {
 		}
 		return daFilter;
 	}
+	public static function replaceArray(text:String, sub:Array<String>, by:String):String {
+		for (subber in sub) {
+			text = StringTools.replace(text, subber, by);
+		}
+		return text;
+	}
+
+
 	public static function coolTextFile(path:String):Array<String> {
 		var daList:Array<String> = FNFAssets.getText(path).trim().split('\n');
 

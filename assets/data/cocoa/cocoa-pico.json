@@ -1,12 +1,9 @@
 {
      "song" : {
-         "speed" : 2.7
-        ,"stage" : "mall"
-        ,"player1" : "pico-christmas"
-        ,"player2" : "parents-christmas"
+         "player1" : "pico-christmas"
         ,"notes" : [
              {
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [0,4]
                     ,[600,6]
@@ -19,10 +16,11 @@
                     ,[1950,5]
                     ,[2100,4]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [2400,1]
                     ,[2400,4]
@@ -36,10 +34,11 @@
                     ,[4350,5]
                     ,[4500,4]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [4800,4]
                     ,[4800,1]
@@ -66,10 +65,11 @@
                     ,[6900,1]
                     ,[7050,7]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [7200,6]
                     ,[7500,4]
@@ -93,10 +93,11 @@
                     ,[9300,3]
                     ,[9300,2]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [9600,1]
                     ,[10200,2]
@@ -110,10 +111,11 @@
                     ,[11700,4]
                     ,[11850,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [12000,1]
                     ,[12600,2]
@@ -129,10 +131,11 @@
                     ,[14100,4]
                     ,[14250,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [14400,1]
                     ,[14400,4]
@@ -155,10 +158,11 @@
                     ,[16650,7]
                     ,[16650,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [16800,4]
                     ,[16800,0]
@@ -175,20 +179,22 @@
                     ,[18600,2,225]
                     ,[18900,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [19200,3,225]
                     ,[19500,7,150,1]
                     ,[19800,5,450,1]
                     ,[20400,6,1050,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [22500,5,0,1]
                     ,[22650,7,0,1]
@@ -200,10 +206,11 @@
                     ,[23850,5,0,1]
                     ,[23850,7,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [24000,4,0,1]
                     ,[24150,7,0,1]
@@ -220,10 +227,11 @@
                     ,[26100,4,0,1]
                     ,[26250,7,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [26400,6,0,1]
                     ,[26700,4,0,1]
@@ -238,10 +246,11 @@
                     ,[28200,6,0,1]
                     ,[28500,5,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [28800,3]
                     ,[28800,4,0,1]
@@ -254,10 +263,11 @@
                     ,[30750,1]
                     ,[30750,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [31200,1]
                     ,[31200,6,525,1]
@@ -278,10 +288,11 @@
                     ,[33300,2]
                     ,[33300,6,225,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [33600,1]
                     ,[33600,4,0,1]
@@ -303,10 +314,11 @@
                     ,[35700,0]
                     ,[35850,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [36000,0]
                     ,[36300,1]
@@ -321,10 +333,11 @@
                     ,[37800,2,225]
                     ,[38100,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [38400,3,225]
                     ,[38850,1]
@@ -346,10 +359,11 @@
                     ,[40650,1]
                     ,[40650,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [40800,5]
                     ,[41100,2]
@@ -371,10 +385,11 @@
                     ,[42900,4]
                     ,[42900,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [43200,5]
                     ,[43200,2]
@@ -396,10 +411,11 @@
                     ,[45300,4]
                     ,[45300,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [45600,4]
                     ,[45600,3]
@@ -432,10 +448,11 @@
                     ,[47550,0]
                     ,[47850,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [48000,3]
                     ,[48000,4,0,1]
@@ -456,10 +473,11 @@
                     ,[50250,1]
                     ,[50250,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [50400,7,1050,1]
                     ,[50700,2]
@@ -478,10 +496,11 @@
                     ,[52500,6]
                     ,[52500,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [52800,4]
                     ,[52800,2]
@@ -502,10 +521,11 @@
                     ,[54900,1]
                     ,[55050,5,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [55200,6,0,1]
                     ,[55200,3]
@@ -537,10 +557,11 @@
                     ,[57450,5,0,1]
                     ,[57450,2]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
+                 "altAnimNum" : 0
                 ,"sectionNotes" : [
                      [57525,3]
                     ,[57525,7,0,1]
@@ -549,7 +570,7 @@
                     ,[58200,2]
                     ,[58350,3]
                     ,[58500,0]
-                    ,[58800,7,450]
+                    ,[58800,7,450,1]
                     ,[59400,2]
                     ,[59400,5,0,1]
                     ,[59475,6,150,1]
@@ -557,11 +578,11 @@
                     ,[59700,4,750,1]
                     ,[59850,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [60000,1]
                     ,[60600,6,0,1]
                     ,[60600,2]
@@ -578,11 +599,11 @@
                     ,[62250,7,0,1]
                     ,[62250,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [62325,6,0,1]
                     ,[62400,4,0,1]
                     ,[62400,1]
@@ -614,11 +635,11 @@
                     ,[64650,7,0,1]
                     ,[64650,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [64800,6,0,1]
                     ,[64800,0]
                     ,[65100,4,0,1]
@@ -646,11 +667,11 @@
                     ,[66900,3]
                     ,[67050,2]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [67200,4]
                     ,[67200,1,225]
                     ,[67500,4]
@@ -671,11 +692,11 @@
                     ,[69300,7]
                     ,[69300,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [69600,4]
                     ,[69600,1]
                     ,[69675,3]
@@ -691,11 +712,11 @@
                     ,[71550,7]
                     ,[71700,4]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [72000,1,225]
                     ,[72000,6,0,1]
                     ,[72075,7,0,1]
@@ -717,11 +738,11 @@
                     ,[74100,7,0,1]
                     ,[74100,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [74400,5,0,1]
                     ,[74400,3]
                     ,[74475,6,0,1]
@@ -737,11 +758,11 @@
                     ,[75600,0]
                     ,[75600,3,300]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [76800,4]
                     ,[76800,1]
                     ,[77400,6]
@@ -760,11 +781,11 @@
                     ,[78900,0]
                     ,[78900,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [79200,7,0,1]
                     ,[79500,1]
                     ,[79500,2]
@@ -784,11 +805,11 @@
                     ,[81300,2]
                     ,[81300,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [81600,4]
                     ,[81600,1]
                     ,[81750,2]
@@ -812,11 +833,11 @@
                     ,[83700,0]
                     ,[83850,3]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [84000,7,0,1]
                     ,[84000,0]
                     ,[84300,1]
@@ -836,11 +857,11 @@
                     ,[86100,4,0,1]
                     ,[86100,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [86400,4,0,1]
                     ,[86400,1]
                     ,[86550,5,0,1]
@@ -878,11 +899,11 @@
                     ,[88650,1]
                     ,[88650,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [88800,4,0,1]
                     ,[88800,3]
                     ,[88950,5,0,1]
@@ -919,11 +940,11 @@
                     ,[90900,2]
                     ,[91050,4,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [91200,1]
                     ,[91350,0]
                     ,[91500,2]
@@ -944,11 +965,11 @@
                     ,[93300,3]
                     ,[93450,0]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [93600,3]
                     ,[93750,1]
                     ,[93750,0]
@@ -967,11 +988,11 @@
                     ,[95550,3]
                     ,[95700,0,225]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [96000,4,0,1]
                     ,[96150,5,0,1]
                     ,[96150,3,225]
@@ -990,11 +1011,11 @@
                     ,[98100,7,0,1]
                     ,[98250,6,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [98400,4,0,1]
                     ,[98550,5,0,1]
                     ,[98700,7,0,1]
@@ -1012,56 +1033,60 @@
                     ,[100500,6,0,1]
                     ,[100650,4,0,1]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [100725,1,150]
                     ,[100800,7,600,1]
                     ,[100950,3,6900]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : [
+                 "sectionNotes" : [
                      [103575,0,4275]
                     ,[104400,2,3450]
                 ]
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : []
+                 "sectionNotes" : []
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : []
+                 "sectionNotes" : []
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : []
+                 "sectionNotes" : []
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : []
+                 "sectionNotes" : []
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
             ,{
-                 "lengthInSteps" : 16
-                ,"sectionNotes" : []
+                 "sectionNotes" : []
+                ,"lengthInSteps" : 16
                 ,"mustHitSection" : true
             }
         ]
-        ,"gf" : "nene-christmas"
-        ,"bpm" : 100
-        ,"needsVoices" : true
-        ,"stageID" : 1
+        ,"player2" : "parents-christmas"
         ,"song" : "Cocoa"
+        ,"speed" : 2.7
+        ,"stageID" : 1
+        ,"needsVoices" : true
+        ,"stage" : "mall"
         ,"uiType" : "normal"
+        ,"bpm" : 100
+        ,"gf" : "nene-christmas"
     }
 }

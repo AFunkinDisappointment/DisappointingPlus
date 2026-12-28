@@ -71,6 +71,9 @@ function init(char) {
     char.addOffset('singRIGHT-censor', -68, -7, -48, 0);
     char.addOffset('singDOWN-censor', 200, -70, 90, -80);
 
+    char.addOffset('hey', 35, 2);
+    char.addOffset('cheer', 57, 19);
+
     char.addOffset('cock', 20, -15);
     char.addOffset('shoot', 290, 224);
     char.addOffset('shootMISS', -19, -11);
@@ -93,7 +96,7 @@ function init(char) {
     char.likeBf = true;
 
     if (char.isDie) {
-	retry = new DisSprite(195, -70).loadSparrow(hscriptPath + 'retry');
+	retry = new DisSprite(210, -52).loadSparrow(hscriptPath + 'retry');
 	retry.animation.addByPrefix('idle', 'Retry Text Loop', 24, true);
 	retry.animation.addByPrefix('confirm', 'Retry Text Confirm', 24, false);
 	retry.animation.play('idle');

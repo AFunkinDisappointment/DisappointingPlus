@@ -74,6 +74,7 @@ class SaveDataState extends MusicBeatState {
 							{name: "Downscroll", value: false, intName: "downscroll", desc: "Put da arrows on the bottom and have em scroll down"},
 							{name: "Middlescroll", value: false, intName: "midscroll", desc: "Become the main attraction. Your story will be told"},
 							{name: "Always Show Cutscenes", intName: "alwaysDoCutscenes", value: false, desc: "Force show cutscenes, even in freeplay"}, 
+							{name: "Always Force Reload", intName: "alwaysForceReload", value: false, desc: "Forces songs to reload when restarting song"}, 
 							{name: "Skip Modifier Menu", value: false, intName: "skipModifierMenu", desc: "Skip the modifier menu"}, 
 							{name: "Skip Victory Screen", value: false, intName : "skipVictoryScreen", desc: "Skip the victory screen at the end of songs."},
 							{name: "Don't mute on miss", intName: "dontMuteMiss", value: false, desc: "When missing notes, don't mute vocals"},
@@ -246,11 +247,11 @@ class SaveDataState extends MusicBeatState {
 			}
 		}
 		if (inOptionsMenu || !saves.members[curSelected].askingToConfirm) {
-			if (controls.UP_MENU) {
+			if (controls.UP_MENU || FlxG.mouse.wheel > 0) {
 				if (inOptionsMenu||!saves.members[curSelected].beingSelected)
 					changeSelection(-1);
 			}
-			if (controls.DOWN_MENU) {
+			if (controls.DOWN_MENU || FlxG.mouse.wheel < 0) {
 				if (inOptionsMenu||!saves.members[curSelected].beingSelected)
 					changeSelection(1);
 			}

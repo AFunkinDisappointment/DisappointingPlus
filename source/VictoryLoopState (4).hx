@@ -53,7 +53,7 @@ class VictoryLoopState extends MusicBeatSubstate {
 		
 		victoryTxt = new Alphabet(10, 10, "Victory", true);
 
-				gf = new Character(gfX, gfY, PlayState.SONG.gf);
+		gf = new Character(gfX, gfY, PlayState.SONG.gf);
 		add(gf);
 		
 		/*if (PlayState.opponentPlayer)

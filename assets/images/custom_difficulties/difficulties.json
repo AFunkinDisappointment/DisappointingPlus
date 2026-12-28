@@ -16,13 +16,13 @@
       "name": "hard"
     }
     {
-      "offset": 20,
+      "offset": 40,
       "anim": "HARD",
       "name": "erect",
       "defaults": "erect"
     },
     {
-      "offset": 20,
+      "offset": 80,
       "anim": "idle",
       "name": "nightmare",
       "defaults": "erect"
