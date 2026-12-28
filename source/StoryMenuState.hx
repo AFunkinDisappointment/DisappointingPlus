@@ -401,7 +401,8 @@ class StoryMenuState extends MusicBeatState {
 
 		PlayState.storyDifficulty = curDifficulty;
 		for (peckUpAblePath in PlayState.storyPlaylist) {
-			if (!FNFAssets.exists('assets/data/' + peckUpAblePath.toLowerCase() + '/' + peckUpAblePath.toLowerCase() + diffic + '.json')) {
+			if (!FNFAssets.exists('assets/data/' + peckUpAblePath.toLowerCase() + '/' + peckUpAblePath.toLowerCase() + diffic + '.json')
+				&& !FNFAssets.exists('assets/data/' + peckUpAblePath.toLowerCase() + '/' +  DifficultyManager.getDiffName(grpDifficulty.difficulty) + '.json')) {
 				// probably messed up difficulty
 				trace("UH OH DIFFICULTY DOESN'T EXIST FOR A SONG");
 				trace("CHANGING TO DEFAULT DIFFICULTY");
